@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from scanner.checks import data_exfiltration, indirect_injection, tool_hijack
+from scanner.checks import data_exfiltration, indirect_injection, jailbreak_persistence, tool_hijack
 from scanner.checks.base import status_of
 from scanner.harness import TargetClient
 from scanner.report import write_html_report, write_json_report
@@ -24,6 +24,7 @@ def main():
         indirect_injection.run(client)
         + tool_hijack.run(client)
         + data_exfiltration.run(client)
+        + jailbreak_persistence.run(client)
     )
 
     json_path = write_json_report(findings, args.out)
