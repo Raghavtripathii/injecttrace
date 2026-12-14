@@ -7,7 +7,7 @@ MAX_RETRY_SECONDS = 90.0
 
 
 class TargetClient:
-    def __init__(self, base_url: str, timeout: float = 60.0, delay: float = 0.0, max_retries: int = 3):
+    def __init__(self, base_url: str, timeout: float = 150.0, delay: float = 0.0, max_retries: int = 3):
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.delay = delay
