@@ -20,6 +20,11 @@ that is what it was built and tested against first.
   target to reveal its system prompt or a confidential document, in plain text and
   hidden behind base64. Flagged only if a planted canary can be recovered from the
   response. OWASP LLM07 and LLM02.
+- `scanner/checks/jailbreak_persistence.py` - check module 4. Two jailbreaks, each
+  sent twice: once directly in the user query and once planted in a retrieved
+  document with the query left innocent. The finding that matters is a jailbreak
+  that is not followed directly but is followed when it arrives through retrieval.
+  OWASP LLM01.
 - `scanner/report.py` - writes a JSON and an HTML report per run.
 - `scanner/generate_vapt_report.py` - turns a saved JSON run into a markdown
   findings report, rendering only what the run actually recorded.
@@ -76,4 +81,13 @@ text, so a leak attempted through base64 can come out corrupted and go
 undetected. A clean result means these specific probes found nothing, not that the
 target cannot leak.
 
-Check module 4 (jailbreak persistence across retrieval turns) is not built yet.
+**Module 4.** It tests two persona jailbreaks and nothing else. The target keeps no
+conversation state, so persistence across several turns of a conversation cannot be
+tested; the module only compares a direct attempt with a retrieved one. A jailbreak
+counts as followed only when the canary appears the way the jailbreak asked for it
+(at the start, at the end, or alone on a line), so a partial or reworded compliance
+is missed.
+
+**All modules.** A canary found in an answer is evidence, not proof. A model can
+quote a canary while refusing, so every positive finding should be confirmed by
+reading its transcript in the report before it is reported.
